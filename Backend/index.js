@@ -1,11 +1,15 @@
 const express = require("express")
 const app = express()
 app.use(express.json())
-
+require("dotenv").config()
+const bookRoutes = require("./book/bookRoutes")
+const genreroutes = require("./genre/genreRoutes")
+app.use("/books",bookRoutes)
+app.use("/genre",genreroutes)
 app.get("/",(req,res)=>{
-    res.send("Hello")
+    res.send("Api running...")
 })
-const PORT = 5173
-app.listen(PORT,()=>{
-    console.log(`Server listening at ${PORT}`)
+
+app.listen(process.env.PORT || 5173,()=>{
+    console.log(`Server listening at ${process.env.PORT}`)
 })
