@@ -5,7 +5,7 @@ require("dotenv").config()
 const bookRoutes = require("./book/bookRoutes")
 const genreroutes = require("./genre/genreRoutes")
 app.use("/books",bookRoutes)
-app.use("/genre",genreroutes)
+app.use("/api/v1",genreroutes)
 app.get("/",(req,res)=>{
     res.send("Api running...")
 })
